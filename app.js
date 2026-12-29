@@ -1,4 +1,4 @@
-{const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)],KEY='biocent-ca-enquiry',MAIL='mani@biocenttrading.com',S=new Set,FR=document.documentElement.lang=='fr-CA',L=(e,f)=>FR?f:e,F=$('f'),empty=F&&$('sel').innerHTML;
+{const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)],KEY='biocent-ca-enquiry',MAIL='mani@biocentanimalhealth.ca',S=new Set,FR=document.documentElement.lang=='fr-CA',L=(e,f)=>FR?f:e,F=$('f'),empty=F&&$('sel').innerHTML;
 const load=()=>{S.clear();try{(JSON.parse(localStorage.getItem(KEY))||[]).forEach(x=>S.add(x))}catch{}};
 const show=()=>{all('.p').forEach(b=>b.ariaPressed=String(S.has(b.textContent)));all('.n').forEach(n=>n.textContent=S.size?` (${S.size})`:'');if(F)S.size?$('sel').textContent=[...S].join(', '):$('sel').innerHTML=empty};
 all('.p').forEach(b=>b.onclick=()=>{const x=b.textContent;S.has(x)?S.delete(x):S.add(x);try{localStorage.setItem(KEY,JSON.stringify([...S]))}catch{}show()});
